@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="challenge-header">
+    <h2>🦇 سیاهچال‌های قلعه - سطح {{ level }} 🦇</h2>
+    <p>طلسم کلمات ممنوعه</p>
+    <div class="progress">
+        🩸 پیشرفت کلی در این بخش: {{ progress }}/10
+    </div>
+    <div style="margin-top: 1rem;">
+        <span class="blood-points">امتیاز خون: {{ blood_points }}</span>
+    </div>
+</div>
+
+<div class="challenge-description">
+    <h3>📜 طلسم کلمات ممنوعه</h3>
+    <p>این طلسم هوشمند تمام دستورات متداول را تشخیص می‌دهد و مسدود می‌کند. حتی گفتن نام دستورات ممنوع است!</p>
+    <p><strong>🎯 هدف:</strong> فلگ را بدون استفاده از دستورات متداول پیدا کن</p>
+    <p><strong>💀 محدودیت:</strong> cat, echo, ls, grep و دیگر دستورات مسدود شده‌اند</p>
+</div>
+
+<div class="challenge-interface">
+    <form method="POST" class="challenge-form">
+        <div class="form-group">
+            <label for="input">🗣️ نجوای خلاقانه:</label>
+            <input type="text" id="input" name="input" class="form-control" 
+                   placeholder="از دستورات ممنوعه استفاده نکن..." required>
+        </div>
+        <button type="submit" class="btn btn-submit">
+            🔮 فعال کردن طلسم
+        </button>
+    </form>
+</div>
+
+{% if message %}
+<div class="result-section">
+    <h3>📜 پاسخ طلسم:</h3>
+    <pre class="result-output">{{ message }}</pre>
+</div>
+{% endif %}
+
+{% if flag %}
+<div class="flag-section">
+    <h3>🎉 تبریک! طلسم شکسته شد!</h3>
+    <div class="flag">{{ flag }}</div>
+    <p>🩸 +450 امتیاز خون دریافت کردی!</p>
+    <a href="{{ url_for('command_injection', level=level+1) }}" class="btn btn-primary">
+        🗝️ رفتن به سطح ۹
+    </a>
+</div>
+{% endif %}
+
+<div class="hint-section">
+    <details>
+        <summary>🔍 راهنمایی نجواگر</summary>
+        <p>گاهی اوقات باید از نام‌های غیرمعمول برای دستورات استفاده کنی. شاید مسیر کامل دستور یا تکنیک‌های obfuscation کمک کنند...</p>
+    </details>
+</div>
+{% endblock %}

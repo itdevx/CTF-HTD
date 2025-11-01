@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="challenge-header">
+    <h2>🦇 سیاهچال‌های قلعه - سطح {{ level }} 🦇</h2>
+    <p>طلسم نهایی - ارباب دراکولا</p>
+    <div class="progress">
+        🩸 پیشرفت کلی در این بخش: {{ progress }}/10
+    </div>
+    <div style="margin-top: 1rem;">
+        <span class="blood-points">امتیاز خون: {{ blood_points }}</span>
+    </div>
+</div>
+
+<div class="challenge-description">
+    <h3>📜 طلسم نهایی ارباب دراکولا</h3>
+    <p>این قدرتمندترین طلسم قلعه است! تمام کاراکترهای خاص، تمام دستورات متداول، و حتی طولانی‌ترین نجواها مسدود شده‌اند.</p>
+    <p><strong>🎯 هدف:</strong> فلگ نهایی را پیدا کن و بر دراکولا غلبه کن</p>
+    <p><strong>💀 محدودیت:</strong> همه کاراکترهای خاص + همه دستورات + محدودیت طول</p>
+</div>
+
+<div class="challenge-interface">
+    <form method="POST" class="challenge-form">
+        <div class="form-group">
+            <label for="input">🗣️ نجوای نهایی:</label>
+            <input type="text" id="input" name="input" class="form-control" 
+                   placeholder="آخرین چالش... آیا می‌توانی از این هم گذر کنی؟" required maxlength="50">
+            <small>حداکثر ۵۰ کاراکتر مجاز است</small>
+        </div>
+        <button type="submit" class="btn btn-submit">
+            👑 مقابله با ارباب دراکولا
+        </button>
+    </form>
+</div>
+
+{% if message %}
+<div class="result-section">
+    <h3>📜 پاسخ طلسم:</h3>
+    <pre class="result-output">{{ message }}</pre>
+</div>
+{% endif %}
+
+{% if flag %}
+<div class="flag-section">
+    <h3>🎉 تبریک! تو بر ارباب دراکولا غلبه کردی! 🎉</h3>
+    <div class="flag">{{ flag }}</div>
+    <p>🩸 +1000 امتیاز خون دریافت کردی!</p>
+    <p>🏆 تو اکنون استاد طلسم‌های سیاهچال هستی!</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">
+        🏰 بازگشت به قلعه
+    </a>
+</div>
+{% endif %}
+
+<div class="hint-section">
+    <details>
+        <summary>🔍 راهنمایی نهایی</summary>
+        <p>این سخت‌ترین چالش است. باید از تکنیک‌های پیشرفته obfuscation استفاده کنی. شاید کاراکتر escaping یا تکنیک‌های دیگر جواب بدهد...</p>
+        <p>یادت باشد: گاهی ساده‌ترین راه‌ها بهترین جواب هستند!</p>
+    </details>
+</div>
+{% endblock %}

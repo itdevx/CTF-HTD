@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- بخش اطلاعات بازیکن -->
+    <div class="player-info">
+        <h3>🔮 اطلاعات شکارچی</h3>
+        <form method="POST" action="{{ url_for('change_name') }}">
+            <div style="display: flex; gap: 10px; justify-content: center; align-items: center; margin: 1rem 0;">
+                <input type="text" name="player_name" value="{{ player_name }}" 
+                       class="form-control" style="width: 200px;">
+                <button type="submit" class="btn btn-primary">تغییر نام</button>
+            </div>
+        </form>
+        <div class="player-stats">
+            <div class="stat-item">
+                <div class="stat-label">امتیاز خون</div>
+                <div class="stat-value blood-points">{{ blood_points }}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">سطح کلی</div>
+                <div class="stat-value">{{ progress.command_injection + progress.sql_injection + progress.xss + progress.broken_auth }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش قهرمان -->
+    <header class="hero-section">
+        <h1>🦇 قلعه دراکولا 🦇</h1>
+        <p>مسابقه CTF تاریک - غلبه بر طلسم‌های خون‌آشام</p>
+        <div style="margin-top: 1rem; opacity: 0.7;">
+            <p>"خوش آمدی به قلمرو تاریکی. فقط شجاعان می‌توانند از این طلسم‌ها جان سالم به در ببرند..."</p>
+        </div>
+    </header>
+
+    <!-- گرید آسیب‌پذیری‌ها -->
+    <div class="vulnerabilities-grid">
+        <!-- Command Injection -->
+        <div class="vulnerability-card">
+            <h3>🦇 سیاهچال‌های قلعه</h3>
+            <p>تزریق دستورات در طلسم‌های باستانی</p>
+            <div class="progress">
+                پیشرفت: {{ progress.command_injection }}/10
+            </div>
+            {% if progress.command_injection == 0 %}
+            <a href="{{ url_for('command_injection', level=1) }}" class="btn btn-primary">
+                🗝️ شروع چالش
+            </a>
+            {% else %}
+            <a href="{{ url_for('command_injection', level=progress.command_injection + 1) }}" class="btn btn-primary">
+                🎯 ادامه چالش
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- SQL Injection -->
+        <div class="vulnerability-card">
+            <h3>⚰️ گورستان اسرار</h3>
+            <p>تزریق SQL در سنگ‌قبرهای مرموز</p>
+            <div class="progress">
+                پیشرفت: {{ progress.sql_injection }}/10
+            </div>
+            <a href="{{ url_for('sql_injection', level=1) }}" class="btn btn-primary">
+                🔍 کاوش در گورستان
+            </a>
+        </div>
+
+        <!-- XSS -->
+        <div class="vulnerability-card">
+            <h3>🪞 آیینه جادویی</h3>
+            <p>اجرای اسکریپت در بازتاب‌های مرگبار</p>
+            <div class="progress">
+                پیشرفت: {{ progress.xss }}/10
+            </div>
+            <a href="{{ url_for('xss', level=1) }}" class="btn btn-primary">
+                👻 مواجهه با بازتاب
+            </a>
+        </div>
+
+        <!-- Broken Authentication -->
+        <div class="vulnerability-card">
+            <h3>🚪 درگاه خون‌آشامان</h3>
+            <p>شکستن طلسم‌های احراز هویت باستانی</p>
+            <div class="progress">
+                پیشرفت: {{ progress.broken_auth }}/10
+            </div>
+            <a href="{{ url_for('broken_auth', level=1) }}" class="btn btn-primary">
+                🩸 باز کردن درگاه
+            </a>
+        </div>
+
+        <!-- سایر آسیب‌پذیری‌ها -->
+        <div class="vulnerability-card">
+            <h3>📖 کتاب‌خانه ممنوعه</h3>
+            <p>افشای اسرار محافظت شده</p>
+            <div class="progress">
+                پیشرفت: {{ progress.sensitive_data }}/10
+            </div>
+            <a href="#" class="btn btn-primary" style="background: #666;">
+                🕯️ به زودی...
+            </a>
+        </div>
+
+        <div class="vulnerability-card">
+            <h3>🌑 پرده تاریکی</h3>
+            <p>حمله XXE به موجودات اهریمنی</p>
+            <div class="progress">
+                پیشرفت: {{ progress.xxe }}/10
+            </div>
+            <a href="#" class="btn btn-primary" style="background: #666;">
+                🎭 به زودی...
+            </a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="challenge-header">
+    <h2>🦇 سیاهچال‌های قلعه - سطح {{ level }} 🦇</h2>
+    <p>طلسم ضد جداکننده</p>
+    <div class="progress">
+        🩸 پیشرفت کلی در این بخش: {{ progress }}/10
+    </div>
+    <div style="margin-top: 1rem;">
+        <span class="blood-points">امتیاز خون: {{ blood_points }}</span>
+    </div>
+</div>
+
+<div class="challenge-description">
+    <h3>📜 طلسم ضد جداکننده</h3>
+    <p>جادوگران قلعه کاراکترهای ; و & را مسدود کرده‌اند. اما شاید جداکننده‌های دیگری وجود داشته باشد...</p>
+    <p><strong>🎯 هدف:</strong> فلگ را بدون ; و & پیدا کن</p>
+    <p><strong>💀 محدودیت:</strong> کاراکترهای ; و & مسدود شده‌اند</p>
+</div>
+
+<div class="challenge-interface">
+    <form method="POST" class="challenge-form">
+        <div class="form-group">
+            <label for="input">🗣️ نجوای بدون جداکننده:</label>
+            <input type="text" id="input" name="input" class="form-control" 
+                   placeholder="نجوای خود را بدون ; و & بنویس..." required>
+        </div>
+        <button type="submit" class="btn btn-submit">
+            🔮 فعال کردن طلسم
+        </button>
+    </form>
+</div>
+
+{% if message %}
+<div class="result-section">
+    <h3>📜 پاسخ طلسم:</h3>
+    <pre class="result-output">{{ message }}</pre>
+</div>
+{% endif %}
+
+{% if flag %}
+<div class="flag-section">
+    <h3>🎉 تبریک! طلسم شکسته شد!</h3>
+    <div class="flag">{{ flag }}</div>
+    <p>🩸 +200 امتیاز خون دریافت کردی!</p>
+    <a href="{{ url_for('command_injection', level=level+1) }}" class="btn btn-primary">
+        🗝️ رفتن به سطح ۴
+    </a>
+</div>
+{% endif %}
+
+<div class="hint-section">
+    <details>
+        <summary>🔍 راهنمایی نجواگر</summary>
+        <p>در زبان طلسم‌ها، راه‌های زیادی برای جدا کردن فرمان‌ها وجود دارد. شاید | یا && جواب بدهد...</p>
+    </details>
+</div>
+{% endblock %}

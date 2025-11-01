@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="challenge-header">
+    <h2>🦇 سیاهچال‌های قلعه - سطح {{ level }} 🦇</h2>
+    <p>طلسم تزریق دستور در سیاهچال‌های باستانی</p>
+    <div class="progress">
+        🩸 پیشرفت کلی در این بخش: {{ progress }}/10
+    </div>
+    <div style="margin-top: 1rem;">
+        <span class="blood-points">امتیاز خون: {{ blood_points }}</span>
+    </div>
+</div>
+
+<div class="challenge-description">
+    <h3>📜 طلسم نجوا</h3>
+    <p>در اعماق سیاهچال‌های قلعه، طلسمی باستانی وجود دارد که به نجواهای تو پاسخ می‌دهد...</p>
+    <p><strong>🎯 هدف:</strong> با استفاده از تزریق دستور، فلگ مخفی را پیدا کن</p>
+    <p><strong>💀 هشدار:</strong> طلسم ممکن است به دستورات شیطانی پاسخ دهد!</p>
+</div>
+
+<div class="challenge-interface">
+    <form method="POST" class="challenge-form">
+        <div class="form-group">
+            <label for="input">🗣️ نجوای تو به طلسم:</label>
+            <input type="text" id="input" name="input" class="form-control" 
+                   placeholder="نجوای خود را اینجا زمزمه کن..." required>
+        </div>
+        <button type="submit" class="btn btn-submit">
+            🔮 فعال کردن طلسم
+        </button>
+    </form>
+</div>
+
+{% if message %}
+<div class="result-section">
+    <h3>📜 پاسخ طلسم:</h3>
+    <pre class="result-output">{{ message }}</pre>
+</div>
+{% endif %}
+
+{% if flag %}
+<div class="flag-section">
+    <h3>🎉 تبریک! طلسم شکسته شد!</h3>
+    <div class="flag">{{ flag }}</div>
+    <p>🩸 +100 امتیاز خون دریافت کردی!</p>
+    {% if level < 10 %}
+    <a href="{{ url_for('command_injection', level=level+1) }}" class="btn btn-primary">
+        🗝️ رفتن به سطح بعدی
+    </a>
+    {% else %}
+    <a href="{{ url_for('index') }}" class="btn btn-primary">
+        🏰 بازگشت به قلعه
+    </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="hint-section">
+    <details>
+        <summary>🔍 راهنمایی نجواگر</summary>
+        <p>طلسم به کاراکترهای جادویی پاسخ می‌دهد. سعی کن از کاراکترهای جداکننده دستور استفاده کنی...</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">
+            💡 نکته: شاید بتوانی با جدا کردن دستورات، طلسم را وادار به افشای اسرار کنی
+        </p>
+    </details>
+</div>
+{% endblock %}
